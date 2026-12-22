@@ -8,9 +8,11 @@
   --bg: #F3F3F3;           /* 背景のグレー */
   --card: #FFFFFF;         /* カードの白 */
   --ink: #263348;          /* 文字と、つよさのカードの紺（キャラの輪郭の色） */
+  --ink-edge: #111A2B;     /* 紺のボタンの厚み */
   --sub: #5D6673;          /* 小さい補助の文字 */
   --yellow: #F9DF41;       /* YouTubeのボタンと、最高記録に使う黄色（ポロシャツの色） */
   --yellow-edge: #C9A02C;  /* 黄色いボタンの厚み */
+  --red: #C23B36;          /* テレビで選んでいるチャンネルのボタン */
   --on-ink: #AEBBC9;       /* 紺のカードの上の、補助の文字 */
 
   --radius: 24px;          /* カードの角丸 */
@@ -78,14 +80,12 @@ h1, h2, h3 { font-family: var(--dot); font-weight: 400; -webkit-text-stroke: .7p
 h2 { font-size: var(--xl); line-height: 1.5; }
 
 .text { margin-top: 10px; line-height: 2; }
-.text span { display: inline-block; }        /* 「お金／も、」のように、変な所で折り返さない */
-.text a, .soon a { padding: 8px 0; }        /* 文の中のリンクを、指で押しやすくする */
 
 /* 日本語の文を「、」「。」の所で折り返す（言葉の途中で切れないように） */
 p, small { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* 文の中のリンク */
-.now, .text a, .sub-link, .mini, .soon a, .line a, .check, .tiny a {
+.now, .sub-link, .channels a[href], .mini, .line a, .check, .tiny a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
@@ -174,10 +174,9 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
     linear-gradient(var(--yellow-edge) 0 0) 0 0 / 22px 4px no-repeat,
     linear-gradient(var(--yellow-edge) 0 0) 58px 0 / 34px 4px no-repeat;
 }
-.hero:has(.go:active) .stage, .next:has(.go:active) :is(.ball, .pose) { translate: 0 4px; }
+.hero:has(.go:active) .stage, .next:has(.go:active) :is(.ball, .film) { translate: 0 4px; }
 
-.club, .me { left: 0; top: 0; }
-.club { transform-origin: 66px 52px; animation: waggle 6s steps(1) 3s infinite; }
+.me { left: 0; top: 0; }
 .blink { left: 93px; top: 29px; animation: blink 4.8s step-end infinite; }
 .cm { left: 18px; top: 124px; }
 .yd { display: flex; left: 187px; top: 57px; }
@@ -207,8 +206,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   animation: burn .42s steps(3) infinite;
 }
 
-.star { left: 140px; top: 188px; visibility: hidden; }
-.roll { left: 150px; top: 205px; visibility: hidden; }
+/* スイングの3コマ（構え・トップ・当たる瞬間）を、横に並べた1枚の絵。押したときだけ、1コマずつ見せる */
+.swing { left: -17px; top: -4px; width: 189px; height: 230px; background: url("../img/me-swing.png") 0 0; visibility: hidden; }
+
+.roll { left: 112px; top: 205px; visibility: hidden; }
 .stage button { inset: -52px 0 0; border-radius: var(--radius); }
 
 .shot { left: 190px; top: 140px; font: 400 var(--m)/1.6 var(--dot); -webkit-text-stroke: .4px; white-space: nowrap; }
@@ -225,21 +226,25 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
 .sub-link { justify-self: center; margin-top: 8px; padding: 10px 20px; }
 
-/* 押したとき。ふだんは緑の炎、大当たりはオレンジ、チョロは転がる */
-.is-start .fire, .is-hit .fire { animation: burn .42s steps(3) infinite, fly .5s steps(6); }
+/* 押したとき：コマ送りで振って、当たったらボールが飛ぶ。
+   ふだんは緑の炎、大当たりはオレンジ、チョロは転がる */
+.stage { --swing: .56s; }
+.is-start .fire { animation: burn .42s steps(3) infinite, fly .5s steps(6); }
 .is-start .yd { animation: pop .5s steps(6); }
-.is-hit .yd { animation: pop .3s steps(4) .48s; }
-.is-hit .club { animation: spin .4s steps(8); }
-.is-hit .star { animation: flash .24s steps(1); }
-.is-hit .aim, .is-hit + .lead { visibility: hidden; }
+.is-hit .swing { animation: swing var(--swing) steps(1); }
+.is-hit > :is(.me, .cm), .is-hit::before { animation: wait var(--swing) steps(1); }
+.is-hit .fire { animation: burn .42s steps(3) infinite, wait var(--swing) steps(1), fly .5s steps(6) var(--swing); }
+.is-hit .yd { animation: pop .3s steps(4) calc(var(--swing) + .48s); }
+.is-hit :is(.aim, .blink), .is-hit + .lead { visibility: hidden; }
 .is-big .fire { background-image: url("../img/fire-orange.png"); }
 .is-miss .fire { visibility: hidden; }
-.is-miss .roll { visibility: visible; transform: translateX(96px); animation: roll 1.2s steps(16); }
+.is-miss .roll { visibility: visible; transform: translateX(110px); animation: wait var(--swing) steps(1), roll 1.2s steps(16) var(--swing); }
 
 /* 右上の「たぶん、◯◯中」を押したとき。24時間の裏側の絵を、ここに借りてくる */
-.is-pose > :is(.club, .me, .blink, .cm, .fire), .stage:has(.sprite)::before { visibility: hidden; }
+.is-pose > :is(.me, .blink, .cm, .fire), .stage:has(.sprite)::before { visibility: hidden; }
 .stage .pose { position: absolute; inset: auto 0 0; pointer-events: none; animation: pop .3s steps(4); transform-origin: 80px 100%; }
 .stage .pose > * { left: calc(var(--x, 0px) * -1); }
+.stage:has(.squat)::before { left: 18px; width: 120px; background-size: 34px 4px; background-position: 0 0, 100% 0; }
 
 /* ---------- 2. テレビ ---------- */
 .hero + .movie { padding-top: 18px; }     /* 次の見出しまで、最初の画面に入れる */
@@ -265,6 +270,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
 .screen img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
 
+/* 再生中の YouTube は、サムネイルの上に重ねる */
+.player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tv:has(.player) .screen > *, .tv:has(.player) .screen::after { visibility: hidden; }
+
 .screen::after {
   content: "";
   position: absolute;
@@ -274,16 +283,31 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   margin: auto;
   background: url("../img/play.png") 0 0 / 100% 100%;
   image-rendering: pixelated;
-  translate: calc(var(--play, 0) * var(--d)) 0;
+  translate: calc(var(--x, 0) * var(--d)) calc(var(--y, 0) * var(--d));
 }
 
-/* 押してから動画が出るまでは、砂嵐 */
+/* チャンネルを変えると、画面のすみに「2ch」と出る */
+.screen::before {
+  --o: calc(2 * var(--d)); /* 文字のふちどりの太さ */
+  content: attr(data-ch);
+  position: absolute;
+  z-index: 1;
+  right: calc(12 * var(--d));
+  top: calc(8 * var(--d));
+  color: #5CFF7A;
+  font: 400 calc(26 * var(--d))/1 var(--dot);
+  text-shadow: var(--o) var(--o) #0B1220, calc(-1 * var(--o)) var(--o) #0B1220, var(--o) calc(-1 * var(--o)) #0B1220, calc(-1 * var(--o)) calc(-1 * var(--o)) #0B1220;
+  opacity: 0;
+}
+.is-tuned::before, .is-on .screen::before { animation: osd 1.8s steps(1); }
+
+/* チャンネルを変えた一瞬と、押してから動画が出るまでは、砂嵐 */
 .is-loading { background: url("../img/noise.png") 0 0 / calc(192 * var(--d)) auto; image-rendering: pixelated; animation: noise .32s steps(1) infinite; }
 .is-loading img, .is-loading::after { visibility: hidden; }
 
-.screen:active::after { translate: calc(var(--play, 0) * var(--d)) calc(3 * var(--d)); }
+.screen:active::after { translate: calc(var(--x, 0) * var(--d)) calc((var(--y, 0) + 3) * var(--d)); }
 
-/* アンテナ・足・スピーカーとつまみ */
+/* アンテナ・足・スピーカー */
 .tv::before, .tv::after, .parts { content: ""; position: absolute; image-rendering: pixelated; pointer-events: none; }
 
 .tv::before {
@@ -305,13 +329,36 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   height: calc(48 * var(--d));
   background:
     url("../img/tv-speaker.png") calc(6 * var(--d)) calc(14 * var(--d)) / calc(46 * var(--d)) auto no-repeat,
-    url("../img/tv-name.png") calc(64 * var(--d)) calc(15 * var(--d)) / calc(47 * var(--d)) auto no-repeat,
-    url("../img/tv-knob.png") right calc(34 * var(--d)) top calc(12 * var(--d)) / calc(22 * var(--d)) auto no-repeat,
-    url("../img/tv-knob.png") right calc(6 * var(--d)) top calc(12 * var(--d)) / calc(22 * var(--d)) auto no-repeat;
+    url("../img/tv-name.png") calc(64 * var(--d)) calc(15 * var(--d)) / calc(47 * var(--d)) auto no-repeat;
 }
 
-.caption { margin-top: 26px; font-size: var(--s); line-height: 1.7; color: var(--sub); }
-.caption b { font-size: var(--m); font-weight: 700; color: var(--ink); }
+/* チャンネルのダイヤル。3つの向きを横に並べた絵を、--n でずらす。押せる範囲は、絵より広い */
+.dial { position: absolute; top: 100%; right: calc(-14 * var(--d)); width: calc(60 * var(--d)); height: calc(48 * var(--d)); }
+.dial::before {
+  content: "";
+  position: absolute;
+  left: calc(10 * var(--d));
+  top: calc(8 * var(--d));
+  width: calc(40 * var(--d));
+  height: calc(34 * var(--d));
+  background: url("../img/tv-dial.png") calc(var(--n, 0) * -40 * var(--d)) 0 / auto 100%;
+}
+
+/* 「1ch」「2ch」「3ch」のボタン。選んでいるものは、押しこまれたまま赤くなる */
+.keys { display: flex; gap: 10px; margin-top: 26px; }
+.keys button {
+  width: 64px;
+  height: 44px;
+  background: var(--card);
+  border-radius: var(--button);
+  box-shadow: 0 4px 0 #D5D9DE;
+  font: 400 var(--m)/1 var(--dot);
+  -webkit-text-stroke: .4px;
+}
+.keys [aria-pressed="true"] { background: var(--red); box-shadow: none; color: #FFF; translate: 0 4px; }
+
+.channels { display: grid; gap: 10px; margin-top: 18px; font-size: var(--s); line-height: 1.7; color: var(--sub); }
+.channels b { font-size: var(--m); font-weight: 700; color: var(--ink); }
 
 /* 画面に入ると、電源が入る */
 .is-off .screen > *, .is-off .screen::after { visibility: hidden; }
@@ -376,24 +423,23 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
 .mini { display: inline-block; margin-top: 12px; padding: 12px 0; font-size: var(--s); line-height: 1.6; }
 
-/* 2つ目の黄色いボタン。上に、いまの時刻の姿（かボール）が乗る */
+/* 2つ目の黄色いボタン。上に、撮影中の姿が乗る */
 .next { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-top: 56px; }
 .next p { padding-bottom: 22px; font: 400 var(--l)/1.5 var(--dot); -webkit-text-stroke: .5px; }
-.next .ball, .next .pose { z-index: 1; margin: 0 16px -2px 0; }
-.next .pose { height: auto; }
-.next .pose > * { position: static; }
-.next .sprite { position: relative; }
+.next .ball, .film { z-index: 1; margin: 0 16px -2px 0; }
+.film { position: relative; margin-bottom: -5px; }
+.rec { position: absolute; left: 5px; top: 81px; width: 4px; height: 4px; background: #FF3B30; animation: rec 1.2s steps(1) infinite; }
 .next .go { grid-column: 1 / -1; }
 
 /* ---------- 4. セーブデータ → note ---------- */
-.save { position: relative; margin-top: 20px; padding: 28px 24px 18px; background: var(--card); border-radius: var(--radius); }
+.save { position: relative; margin-top: 20px; padding: 28px 24px; background: var(--card); border-radius: var(--radius); }
 .peek { position: absolute; right: 18px; top: -56px; }
 
 .save ol li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; }
 .save ol li + li { margin-top: 26px; }
 .save ol img { grid-row: 1 / 3; }
-.save h3 { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: var(--l); line-height: 1.6; }
-.save h3 em { color: var(--sub); }
+.save h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: var(--l); line-height: 1.6; }
+.save h3 em { font-size: var(--m); color: var(--sub); }
 .save ol p { line-height: 1.7; }
 
 /* 紺のボタン（noteだけに使う） */
@@ -401,17 +447,17 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 20px;
   padding: 14px 20px;
   background: var(--ink);
   border-radius: var(--button);
+  box-shadow: 0 6px 0 var(--ink-edge);
   color: #FFF;
   line-height: 1.5;
 }
 .read small { color: var(--on-ink); }
-.read:active { opacity: .8; }
-
-.soon { margin-top: 14px; font-size: var(--s); color: var(--sub); text-align: center; }
+.read small span { display: inline-block; }  /* 「飛距離・」の所で、折り返さない */
+.read:active { translate: 0 4px; box-shadow: 0 2px 0 var(--ink-edge); }
 
 /* ---------- 5. 公式LINE ---------- */
 .line { display: flex; align-items: center; gap: 14px; margin-top: 72px; line-height: 1.7; }
@@ -457,7 +503,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 .say p { line-height: 1.7; }
 
 .bob { animation: bob .6s steps(2) infinite; }
-.bob.slow { animation-duration: .8s; }
+
+/* ケトルベルは、2枚の絵を入れ替えて上げ下げする。足の裏は、地面についたまま */
+.squat .up { animation: up 1s steps(1) infinite; }
+.squat .down { visibility: hidden; animation: down 1s steps(1) infinite; }
 
 .bubble { left: 81px; top: 77px; transform-origin: 2px 16px; animation: blow 2.4s steps(6) infinite; }
 .z { animation: zz 2.4s steps(8) infinite; }
@@ -495,6 +544,7 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
 @media (max-width: 355px) {
   .wrap { zoom: .88; }
+  .now, .keys button { min-height: 50px; }   /* 縮めても、指で押せる大きさに */
 }
 
 /* タブレット：スマホの並びのまま、全体を1.5倍にする */
@@ -524,7 +574,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   .hero + .movie { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) 704px; gap: 0 56px; padding-top: 104px; }
   .movie h2 { padding-top: 40px; }
   .movie .text { margin-top: 20px; }
-  .tv { grid-area: 1 / 2 / 4 / 3; margin: 72px 0 16px; }
+  .tv { grid-area: 1 / 2 / 4 / 3; margin: 72px 0 0; }
+  .keys, .channels { grid-area: 4 / 2; margin-top: 44px; }
+  .keys button { width: 80px; height: 52px; }
+  .channels { padding-left: 292px; }
 
   .status { display: grid; grid-template-columns: minmax(0, 1fr) 556px; gap: 0 64px; padding: 56px 64px; }
   .stats { grid-column: 1; align-content: start; gap: 12px; }
@@ -536,15 +589,15 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
   .next { margin-top: 104px; }
   .next p { padding-bottom: 48px; font-size: var(--xl); }
-  .next .ball, .next .pose, .peek { zoom: 2; }
+  .next .ball, .film, .peek { zoom: 2; }
 
-  .save { margin-top: 32px; padding: 56px 64px 40px; }
+  .save { margin-top: 32px; padding: 56px 64px; }
   .save ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
   .save ol li { display: block; }
   .save ol li + li { margin: 0; }
   .save h3 { margin-top: 12px; }
   .save ol p { margin-top: 4px; }
-  .read { gap: 24px; width: 480px; margin: 48px auto 0; padding: 8px 32px; }
+  .read { gap: 28px; margin-top: 28px; padding: 8px 40px; }
 
   .line { margin-top: 96px; }
   .day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin: 0; padding: 32px 0 0; overflow: visible; }
@@ -554,11 +607,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
    動き
    ========================================================== */
 @keyframes burn { to { background-position-x: -468px; } }
-@keyframes fly { from { opacity: 0; transform: translate(-90px, 130px) scale(.2); } }
+@keyframes swing { 0% { visibility: visible; background-position-x: 0; } 36% { background-position-x: -189px; } 82% { background-position-x: -378px; } }
+@keyframes wait { from { visibility: hidden; } }
+@keyframes fly { from { transform: translate(-112px, 181px) scale(.2); } }
 @keyframes pop { 0% { opacity: 0; transform: scale(.3); } 70% { transform: scale(1.15); } }
-@keyframes waggle { 94% { transform: rotate(-7deg); } 96% { transform: rotate(3deg); } 98% { transform: rotate(-4deg); } }
-@keyframes spin { to { transform: rotate(-360deg); } }
-@keyframes flash { from { visibility: visible; } }
 @keyframes roll { from { transform: none; } }
 @keyframes nudge { 50% { translate: 6px 0; } }
 @keyframes blink { from { opacity: 0; } 96% { opacity: 1; } }
@@ -567,7 +619,11 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 @keyframes light { from { background: #4A5A72; } }
 @keyframes run { from { left: calc(-5 * var(--d)); } }
 @keyframes noise { 25% { background-position: 70px 38px; } 50% { background-position: -50px 90px; } 75% { background-position: 120px -30px; } }
+@keyframes osd { from { opacity: 1; } }
+@keyframes rec { 60% { opacity: 0; } }
 @keyframes bob { 50% { transform: translateY(2px); } }
+@keyframes up { 50% { visibility: hidden; } }
+@keyframes down { 50% { visibility: visible; } }
 @keyframes blow { 50% { transform: scale(.6); } }
 @keyframes zz { 0% { opacity: 0; transform: translate(-4px, 8px); } 30%, 100% { opacity: 1; transform: none; } }
 @keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }

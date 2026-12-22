@@ -74,12 +74,11 @@
         <img class="cloud-1" src="assets/img/cloud-1.png" alt="" width="92" height="34">
         <img class="cloud-2" src="assets/img/cloud-2.png" alt="" width="58" height="22">
         <i class="fire"></i>
-        <img class="club" src="assets/img/me-club.png" alt="" width="151" height="223">
-        <img class="me" src="assets/img/me-body.png" alt="ドライバーを振り抜いたヒロキック" width="151" height="223">
+        <img class="me" src="assets/img/pose-swing.png" alt="ドライバーを振り抜いたヒロキック" width="151" height="223">
         <img class="blink" src="assets/img/blink.png" alt="" width="32" height="18">
         <img class="cm" src="assets/img/label-164cm.png" alt="身長164cm" width="66" height="24">
         <p class="yd"><span class="aim">目標</span><b class="num">350</b><img src="assets/img/unit-yd.png" alt="yd" width="46" height="52"></p>
-        <img class="star" src="assets/img/star.png" alt="" width="40" height="40">
+        <i class="swing"></i>
         <img class="roll" src="assets/img/ball-s.png" alt="" width="16" height="16">
         <button type="button" aria-label="1球打つ"></button>
         <p class="shot" role="status"></p>
@@ -93,20 +92,28 @@
       <a class="sub-link" href="https://note.com/hirokick_300yd/n/ne848331c1eb6">この3年の話をnoteで読む</a>
     </section>
 
-    <!-- ========== 2. 代表動画 ==========
-         【差し替え】動画を替えるときは、次の2つを直す。
-           1. class="screen" の href のURL（サムネイルと、流れる動画は自動で変わる）
-           2. class="caption" の題名・再生回数・長さ
-         再生ボタンがサムネイルの文字にかぶるときは、--play の数字で左右にずらせます（0がまん中）。 -->
+    <!-- ========== 2. テレビ（3チャンネル） ==========
+         <li> から </li> までが1つのチャンネル。上から 1ch・2ch・3ch になります（最初に映るのは1ch。3つまで）。
+         【差し替え】動画を替えるときは、その <li> の中の次の2つを直す。
+           1. href のURL（サムネイルと、流れる動画は自動で変わる）
+           2. <b> の題名と、そのうしろの再生回数・長さ
+         再生ボタンがサムネイルの文字にかぶるときは、--x で左右、--y で上下にずらせます（0がまん中）。 -->
     <section class="sec movie" aria-labelledby="tv-title">
       <h2 id="tv-title">遠回りは、<br>僕がやっておきます</h2>
-      <p class="text">会社員をしながら、164cmの体で先に試してます。<span><a href="https://www.youtube.com/watch?v=yoMxxGqdnd4">かかったお金</a>も、</span><span><a href="https://www.youtube.com/watch?v=ws8y9MAQAPc">1年目の後悔</a>も、</span><span><a href="https://www.youtube.com/watch?v=RKWA9ktYBx0">AIに相談した結果</a>も、</span>動画に残しました。</p>
+      <p class="text">会社員をしながら、164cmの体で<wbr>先に試してます。3年分のスイング変化も、かかった金額も、1年目の後悔も。失敗ごと全部、ここに残しました。</p>
 
       <div class="tv">
-        <a class="screen" href="https://www.youtube.com/watch?v=-nRUYSi7430" style="--play: 18" aria-labelledby="movie-name"></a>
+        <a class="screen"></a>
         <i class="parts"></i>
+        <button class="dial" type="button" aria-label="次のチャンネル"></button>
       </div>
-      <p class="caption"><b id="movie-name">168から74まで、3年間の全記録</b>24万回再生・5分</p>
+      <div class="keys" role="group" aria-label="チャンネル"></div>
+      <ol class="channels" aria-live="polite">
+        <li style="--x: 18"><a href="https://www.youtube.com/watch?v=-nRUYSi7430"><b>168から74まで、3年間の全記録</b>24万回再生・5分</a></li>
+        <li style="--y: 56"><a href="https://www.youtube.com/watch?v=yoMxxGqdnd4"><b>70台までにかかった金額を、全公開</b>4分</a></li>
+        <li style="--x: 88"><a href="https://www.youtube.com/watch?v=ws8y9MAQAPc"><b>1年目にやって後悔したこと3選</b>7分半</a></li>
+      </ol>
+      <noscript><style>.tv, .keys { display: none; }</style></noscript>
     </section>
 
     <!-- ========== 3. つよさ ==========
@@ -136,10 +143,12 @@
         </div>
       </div>
 
-      <!-- ボールの所には、いまの時刻の姿が乗る（練習中のときは、ボールのまま） -->
       <div class="next">
         <p>いまも、<br>たぶん<br>実験中です</p>
-        <img class="ball" src="assets/img/ball.png" alt="" width="43" height="43">
+        <div class="film">
+          <img src="assets/img/pose-film.png" alt="三脚のスマホで、自分のスイングを撮るヒロキック" width="166" height="211" loading="lazy">
+          <i class="rec"></i>
+        </div>
         <a class="go" href="https://www.youtube.com/@hirokick-164">
           <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
           <span><b>実験のつづきを見る</b><small>YouTubeで更新中</small></span>
@@ -160,26 +169,23 @@
             <p>ひとつにハマると狂います。</p>
           </li>
           <li>
-            <img src="assets/img/icon-lacrosse.png" alt="" width="44" height="44">
-            <h3>大学ラクロス部<em>挫折</em></h3>
-            <p>体格で負けました。負けた理由を調べて、試すクセがつきました。</p>
+            <img src="assets/img/icon-gear.png" alt="" width="44" height="44">
+            <h3>工学部<em>機械・システム系</em></h3>
+            <p>感覚より「構造と理屈」で<wbr>考えるクセがつきました。</p>
           </li>
           <li>
             <img src="assets/img/icon-swing.png" alt="" width="44" height="44">
-            <h3>ゴルフ<em>プレイ中</em></h3>
-            <p>最初は168もたたいて、200ydも飛ばず。体格と時間の差は、仕組みと実験でうめてます。</p>
+            <h3>ゴルフ<em>プレイ中・歴8年</em></h3>
+            <p>最初は168・200yd未満。レッスン歴4年、約300万円の<wbr>課金勢。体格と時間の差は、仕組みと実験でうめてます。</p>
           </li>
         </ol>
-
-        <a class="read" href="https://note.com/hirokick_300yd/n/ne848331c1eb6">
-          <img src="assets/img/icon-note.png" alt="" width="44" height="44">
-          <span><b>つづきをnoteで読む</b><small>168→74の話。途中まで無料</small></span>
-        </a>
-
-        <!-- 【差し替え】記事を公開したら、名前をリンクにして文を直す。例：
-             <a href="記事のURL">自己紹介</a>も公開中。飛距離編は、いま書いてます。 -->
-        <p class="soon">自己紹介と飛距離編は、いま書いてます。</p>
       </div>
+
+      <!-- 【差し替え】行き先は、noteの記事の一覧。「無料記事から」と書いたので、公開までに無料の記事を1本出しておく。 -->
+      <a class="read" href="https://note.com/hirokick_300yd">
+        <img src="assets/img/icon-note.png" alt="" width="44" height="44">
+        <span><b>noteで攻略ガイドを読む</b><small>無料記事から、<span>飛距離・スコアの実践法まで</span></small></span>
+      </a>
     </section>
 
     <!-- ========== 5. 公式LINE（静かに置く） ==========
@@ -202,10 +208,13 @@
 
       <ol class="day">
         <li data-hours="5 6" data-now="朝練中" data-icon="morning">
-          <div class="pose" style="--x: -14px"><img class="bob slow" src="assets/img/pose-morning.png" alt="バーベルをかつぐヒロキック" width="180" height="223" loading="lazy"></div>
+          <div class="pose squat" style="--x: -18px">
+            <img class="down" src="assets/img/pose-morning-2.png" alt="" width="121" height="195" loading="lazy">
+            <img class="up" src="assets/img/pose-morning.png" alt="両足で地面を踏んで、ケトルベルを持ち上げるヒロキック" width="121" height="195" loading="lazy">
+          </div>
           <div class="say">
             <h3>朝練</h3>
-            <p>起きたらストレッチと<wbr>スクワット。地面を踏めると、速く振れるので。</p>
+            <p>起きたらストレッチと<wbr>ケトルベル。地面を踏めると、速く振れるので。</p>
           </div>
         </li>
         <li data-hours="7 12 19" data-now="食事中" data-icon="eat">

@@ -18,7 +18,7 @@ document.documentElement.classList.add('js');
    その分だけ Google Fonts から受け取る（約570KB → 約100KB）。
    文を書き換えると、集める文字も自動で変わる。 */
 {
-  const words = document.body.textContent + $$('[data-now]').map((el) => el.dataset.now).join('') + '0123456789';
+  const words = document.body.textContent + $$('[data-now]').map((el) => el.dataset.now).join('') + '0123456789ch';
   const letters = [...new Set(words)].filter((c) => c > ' ').sort().join('');
   const font = document.createElement('link');
   font.rel = 'stylesheet';
@@ -43,7 +43,8 @@ const drawNumber = (el, value) => {
 
 
 /* ---------- 3. いちばん上のキャラ ----------
-   押すと1球打つ。結果は index.html のいちばん下の表から、順番に出す。 */
+   押すと、構え → トップ → フィニッシュのコマ送りで1球打つ。
+   結果は index.html のいちばん下の表から、順番に出す。 */
 const stage = $('.stage');
 
 if (stage) {
@@ -51,6 +52,7 @@ if (stage) {
   const message = stage.querySelector('.shot');
   const goal = number.textContent;
   const shots = $$('#shots li');
+  const swing = calm ? 0 : 560; // 構えてから当たるまでの長さ（style.css の --swing と同じ）
   let count = 0;
   let timers = [];
 
@@ -74,14 +76,15 @@ if (stage) {
     stage.offsetWidth; // 動きを最初に戻すための、おまじない
     stage.classList.add('is-hit');
     if (kind) stage.classList.add(`is-${kind}`);
+    drawNumber(number, 0);
 
-    // 数字がパラパラ回ってから、飛距離で止まる
-    for (let step = 1; step < 6; step++) later(() => drawNumber(number, Math.round(yd * step / 6)), step * 80);
+    // 当たったら、数字がパラパラ回って、飛距離で止まる
+    for (let step = 1; step < 6; step++) later(() => drawNumber(number, Math.round(yd * step / 6)), swing + step * 80);
     later(() => {
       drawNumber(number, yd);
       message.innerHTML = shot.innerHTML;
-    }, 480);
-    later(reset, 4200);
+    }, swing + 480);
+    later(reset, swing + 4200);
   };
 
   drawNumber(number, goal);
@@ -109,9 +112,6 @@ if (stage) {
   if (weekend && scene && 'weekday' in scene.dataset) scene = $('.day [data-holiday]');
 
   if (scene) {
-    const borrow = () => scene.querySelector('.pose').cloneNode(true); // その場面の絵を、写し取る
-    const swinging = scene.dataset.icon === 'swing';
-
     const icon = new Image(44, 44);
     icon.src = `assets/img/icon-${scene.dataset.icon}.png`;
     icon.alt = '';
@@ -120,9 +120,9 @@ if (stage) {
 
     // 押すと、キャラが4秒だけその姿になる（練習中のときは、1球打つ）
     now.addEventListener('click', () => {
-      if (swinging) return hit();
+      if (scene.dataset.icon === 'swing') return hit();
       reset();
-      const pose = borrow();
+      const pose = scene.querySelector('.pose').cloneNode(true); // その場面の絵を、写し取る
       pose.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
       stage.append(pose);
       stage.classList.add('is-pose');
@@ -131,9 +131,6 @@ if (stage) {
         stage.classList.add('is-start');
       }, 4200);
     });
-
-    // 2つ目の黄色いボタンにも、いまの姿で乗る（練習中のときは、打ったボールのまま）
-    if (!swinging) $('.next .ball').replaceWith(borrow());
 
     // 24時間の裏側を開いたら、いまの場面から見せる
     $('#ura').addEventListener('toggle', () => {
@@ -146,58 +143,126 @@ if (stage) {
 
 /* ---------- 4. テレビ ----------
    はじめは、サムネイル画像だけを出しておく。
-   押されたときに初めて YouTube を読みこむので、ページが重くならない。 */
-const screen = $('.screen');
+   押されたときに初めて YouTube を読みこむので、ページが重くならない。
+   チャンネルは、ダイヤルかボタンを押したときだけ変わる（時間がたっても、勝手には変わらない）。 */
+const tv = $('.tv');
 
-if (screen) {
-  const url = new URL(screen.href);
-  const id = url.searchParams.get('v') || url.pathname.split('/').pop();
-  const thumb = new Image(1280, 720);
-
-  // 大きいサムネイルが無い動画では、代わりに小さい灰色の画像が届く。そのときは標準サイズに替える
-  const useSmall = () => {
-    thumb.onload = thumb.onerror = null;
-    thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  };
-  thumb.onload = () => { if (thumb.naturalWidth < 200) useSmall(); };
-  thumb.onerror = useSmall;
-  thumb.alt = '';
-  thumb.loading = 'lazy';
-  thumb.src = `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
-  screen.append(thumb);
+if (tv) {
+  const screen = tv.querySelector('.screen');
+  const dial = tv.querySelector('.dial');
+  let now;    // いまのチャンネル（0が1ch）
+  let player; // 再生中の YouTube
+  let api;    // YouTube公式の部品
+  let limit;
 
   // テレビの中で再生できないときは、ふつうのリンクとして YouTube へ行く
   // （自分のパソコンでファイルを直接開いたときも、ここに当てはまる）
   let plain = location.protocol === 'file:';
-  let limit;
-  const leave = () => {
+
+  // index.html の <li> を読んで、「1ch」「2ch」「3ch」のボタンを作る
+  const channels = $$('.channels li').map((li, n) => {
+    const link = li.querySelector('a');
+    const url = new URL(link.href);
+    const key = document.createElement('button');
+    key.type = 'button';
+    key.textContent = `${n + 1}ch`;
+    key.addEventListener('click', () => { if (n !== now) tune(n); });
+    $('.keys').append(key);
+    link.removeAttribute('href'); // ここからは、テレビの画面がリンクになる
+    return { li, key, url, id: url.searchParams.get('v') || url.pathname.split('/').pop(), name: link.querySelector('b').textContent };
+  });
+
+  // 大きいサムネイルが無い動画では、代わりに小さい灰色の画像が届く。そのときは標準サイズに替える
+  const loadThumb = (thumb, id) => new Promise((done) => {
+    const useSmall = () => {
+      thumb.onload = thumb.onerror = done;
+      thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    };
+    thumb.onload = () => (thumb.naturalWidth < 200 ? useSmall() : done());
+    thumb.onerror = useSmall;
+    thumb.src = `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
+  });
+
+  const stop = () => {
     clearTimeout(limit);
+    player?.destroy?.();
+    player = null;
+    tv.querySelector('.player')?.remove();
+  };
+
+  // チャンネルを変える
+  const tune = (n) => {
+    const { li, url, id, name } = channels[n];
+    const first = now === undefined;
+
+    stop();
+    now = n;
+    screen.href = url;
+    screen.style.cssText = li.style.cssText;
+    screen.dataset.ch = `${n + 1}ch`;
+    screen.setAttribute('aria-label', `${name}を再生`);
+    dial.style.setProperty('--n', n);
+    channels.forEach((channel, i) => {
+      channel.li.hidden = i !== n;
+      channel.key.setAttribute('aria-pressed', i === n);
+    });
+
+    const thumb = new Image(1280, 720);
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+    screen.replaceChildren(thumb);
+    const ready = loadThumb(thumb, id);
+    if (first) return;
+
+    // 一瞬だけ砂嵐。サムネイルが届くまでは、そのまま待つ
+    screen.classList.remove('is-tuned');
+    screen.offsetWidth; // 動きを最初に戻すための、おまじない
+    screen.classList.add('is-loading', 'is-tuned');
+    Promise.all([ready, new Promise((done) => setTimeout(done, calm ? 0 : 420))]).then(() => {
+      if (thumb.isConnected) screen.classList.remove('is-loading');
+    });
+  };
+
+  tune(0);
+  dial.addEventListener('click', () => tune((now + 1) % channels.length));
+
+  const leave = () => {
+    stop();
     plain = true;
-    screen.classList.remove('is-loading');
-    location.href = url;
+    location.href = channels[now].url;
   };
 
   screen.addEventListener('click', (event) => {
     if (plain) return;
     event.preventDefault();
-    if (screen.classList.contains('is-loading')) return;
-    screen.classList.add('is-loading'); // 読みこみ中は、テレビが砂嵐になる
+    if (tv.querySelector('.player')) return;
+
+    const box = document.createElement('div'); // ここに YouTube の画面が入る。始まるまでは砂嵐
+    box.className = 'player is-loading';
+    tv.append(box);
     limit = setTimeout(leave, 8000); // 8秒待っても始まらないとき
 
     // YouTube公式の部品で再生する（ただの埋め込みだと、iPhoneで2回押すことになるため）
-    window.onYouTubeIframeAPIReady = () => new YT.Player(screen, {
-      host: 'https://www.youtube-nocookie.com',
-      videoId: id,
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
-      events: {
-        onReady: ({ target }) => {
-          clearTimeout(limit);
-          target.getIframe().classList.remove('is-loading');
-          target.playVideo();
+    const start = () => {
+      if (!box.isConnected) return; // 待っている間に、チャンネルを変えたとき
+      player = new YT.Player(box, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: channels[now].id,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+        events: {
+          onReady: ({ target }) => {
+            clearTimeout(limit);
+            target.getIframe().classList.remove('is-loading');
+            target.playVideo();
+          },
         },
-      },
-    });
-    const api = document.createElement('script');
+      });
+    };
+
+    if (window.YT?.Player) return start();
+    window.onYouTubeIframeAPIReady = start;
+    if (api) return;
+    api = document.createElement('script');
     api.src = 'https://www.youtube.com/iframe_api';
     api.onerror = leave;
     document.head.append(api);
