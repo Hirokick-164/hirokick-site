@@ -2,10 +2,234 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>公開テスト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 検索結果に出る見出しと説明 -->
+  <title>ヒロキック公式サイト｜寝ても食べても、飛ばすため</title>
+  <meta name="description" content="身長164cmで飛距離350ydを目指す、ヒロキックの公式サイトです。スイングも、食事も、睡眠も、24時間ぜんぶゴルフの実験に使っています。YouTube・note・公式LINEはこちらから。">
+  <link rel="canonical" href="https://hirokick-site.pages.dev/">
+
+  <!-- LINEやXでURLを送ったときに出る見出しと画像（OGP） -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="ヒロキック公式サイト">
+  <meta property="og:title" content="ヒロキック｜寝ても食べても、飛ばすため">
+  <meta property="og:description" content="身長164cmで350ydを目指す会社員ゴルファー。24時間ぜんぶ、ゴルフの実験に使ってます。">
+  <meta property="og:url" content="https://hirokick-site.pages.dev/">
+  <meta property="og:image" content="https://hirokick-site.pages.dev/assets/img/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ドライバーを振り抜くヒロキックのドット絵と「寝ても食べても、飛ばすため」の文字">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- ブラウザのタブと、スマホのホーム画面に出るアイコン -->
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#F3F3F3">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+
+  <!-- 「この人の公式サイトはここ」と検索エンジンに伝える情報 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "ヒロキック公式サイト",
+    "url": "https://hirokick-site.pages.dev/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "ヒロキック",
+      "image": "https://hirokick-site.pages.dev/assets/img/ogp.png",
+      "sameAs": [
+        "https://www.youtube.com/@hirokick-164",
+        "https://note.com/hirokick_300yd",
+        "https://www.instagram.com/hirokick_164cm_300yd/"
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
-  <h1>公開テスト成功！</h1>
-  <p>GitHubとCloudflare Pagesの連携が完了しました。</p>
+<div class="wrap">
+
+  <header class="head">
+    <img class="face" src="assets/img/hirokick.jpg" alt="" width="48" height="48">
+    ヒロキック
+  </header>
+
+  <main>
+
+    <!-- ========== 最初の画面 ========== -->
+    <div class="top">
+      <h1>寝ても食べても、<br>飛ばすため</h1>
+
+      <div class="stage">
+        <img class="fire green" src="assets/img/fire-green.png" alt="" width="156" height="176">
+        <img class="fire orange" src="assets/img/fire-orange.png" alt="" width="156" height="176">
+        <img class="grass-1" src="assets/img/grass-1.png" alt="" width="30" height="11">
+        <img class="grass-2" src="assets/img/grass-2.png" alt="" width="18" height="8">
+        <img class="me" src="assets/img/pose-swing.png" alt="ドライバーを振り抜いたヒロキック" width="151" height="223">
+        <img class="cm" src="assets/img/label-164cm.png" alt="身長164cm" width="66" height="24">
+        <img class="yd" src="assets/img/label-350yd.png" alt="目標350yd" width="139" height="58">
+        <button type="button" aria-label="もう一回打つ"></button>
+      </div>
+
+      <p class="lead">工学部を出た会社員が<br>24時間ぜんぶゴルフの<br>実験に使ってます</p>
+    </div>
+
+    <!-- ========== 行き先 ========== -->
+    <nav class="doors card" aria-label="行き先">
+      <a href="https://www.youtube.com/@hirokick-164">
+        <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
+        <span><b>動画を見る</b><small>YouTube</small></span>
+      </a>
+      <a href="https://note.com/hirokick_300yd/n/ne848331c1eb6">
+        <img src="assets/img/icon-note.png" alt="" width="44" height="44">
+        <span><b>記事を読む</b><small>note</small></span>
+      </a>
+      <a href="https://lin.ee/teE8S7O">
+        <img src="assets/img/icon-line.png" alt="" width="44" height="44">
+        <span><b>友だちになる</b><small>公式LINE</small></span>
+      </a>
+    </nav>
+
+    <!-- ========== 1日 ==========
+         <li> から </li> までが1つの場面。上から順に、朝から夜へ並んでいます。
+         文を直すときは <p> の中だけ。ボタンは <h3> の言葉から自動でできます。
+         <wbr> は「ここで改行してもいいよ」の印なので、消しても大丈夫です。 -->
+    <section class="sec" aria-labelledby="day-title">
+      <h2 id="day-title">持ちものが変わるだけで、<br class="sp">ぜんぶ飛距離の練習</h2>
+
+      <div class="day">
+        <ol>
+          <li data-icon="morning">
+            <div class="pose"><div class="sprite" style="--x: -14px">
+              <img class="bob slow" src="assets/img/pose-morning.png" alt="バーベルをかつぐヒロキック" width="180" height="223">
+            </div></div>
+            <div class="say">
+              <h3>朝練</h3>
+              <p>起きたら<wbr>ストレッチと<wbr>スクワット。<br>地面を踏めると、<wbr>速く振れるので。</p>
+            </div>
+          </li>
+
+          <li data-icon="eat">
+            <div class="pose"><div class="sprite" style="--x: 19px">
+              <img class="bob" src="assets/img/pose-eat.png" alt="ごはん山盛りのスプーンをかつぐヒロキック" width="170" height="223">
+            </div></div>
+            <div class="say">
+              <h3>食べる</h3>
+              <p>スプーンも、<wbr>飛ばす道具です。<br>何をどれだけ<wbr>食べるかまで管理中。</p>
+            </div>
+          </li>
+
+          <li data-icon="work">
+            <div class="pose"><div class="sprite" style="--x: 24px">
+              <img src="assets/img/pose-work.png" alt="通勤カバンをかつぐヒロキック" width="175" height="223">
+            </div></div>
+            <div class="say">
+              <h3>働く</h3>
+              <p>昼は会社員です。<br>こっちも<wbr>フルスイングで。</p>
+            </div>
+          </li>
+
+          <li data-icon="swing">
+            <div class="pose"><div class="sprite" style="--x: 0px">
+              <img src="assets/img/pose-swing.png" alt="ドライバーを振り抜くヒロキック" width="151" height="223">
+            </div></div>
+            <div class="say">
+              <h3>振る</h3>
+              <p>撮った動画を、<br>AIと物理で<wbr>答え合わせしてます。</p>
+            </div>
+          </li>
+
+          <li data-icon="bath">
+            <div class="pose"><div class="sprite" style="--x: 9px">
+              <img src="assets/img/pose-bath.png" alt="ドライバーと一緒に風呂につかるヒロキック" width="176" height="170">
+              <img class="fx steam steam-1" src="assets/img/steam-1.png" alt="" width="14" height="28">
+              <img class="fx steam steam-2" src="assets/img/steam-2.png" alt="" width="14" height="22">
+            </div></div>
+            <div class="say">
+              <h3>風呂</h3>
+              <p>風呂上がりの<wbr>ストレッチまでが、<br>練習です。</p>
+            </div>
+          </li>
+
+          <li data-icon="sleep">
+            <div class="pose"><div class="sprite" style="--x: 9px">
+              <img src="assets/img/pose-sleep.png" alt="ドライバーと並んで寝るヒロキック" width="176" height="200">
+              <img class="fx bubble" src="assets/img/bubble.png" alt="" width="28" height="28">
+              <img class="fx z z-1" src="assets/img/z-1.png" alt="" width="10" height="10">
+              <img class="fx z z-2" src="assets/img/z-2.png" alt="" width="13" height="13">
+              <img class="fx z z-3" src="assets/img/z-3.png" alt="" width="17" height="17">
+            </div></div>
+            <div class="say">
+              <h3>寝る</h3>
+              <p>寝るために、<wbr>資格まで取りました。<br>アスリートスリープ<wbr>スペシャリスト</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="two">
+
+      <!-- ========== 記録 ==========
+           数字を直すと、目盛りと見出しの「あと◯yd」も自動で変わります。 -->
+      <section class="sec" aria-labelledby="level-title">
+        <h2 id="level-title">つぎのレベルまで、<br class="sp">あと<span id="left">30</span>yd</h2>
+        <div class="card level">
+          <div class="gauge" aria-hidden="true"></div>
+          <dl class="yards">
+            <div><dt class="usual">ふだん</dt><dd id="usual">260〜270</dd></div>
+            <div><dt class="best">ドラコン大会</dt><dd id="best">320</dd></div>
+            <div><dt>目標</dt><dd id="goal">350</dd></div>
+          </dl>
+          <p class="story">200ydも届かず、スコアは168。<br>そこから始めて、ベスト74です。</p>
+        </div>
+      </section>
+
+      <!-- ========== 実験ノート（いまは隠してあります） ==========
+           1件目が決まったら、
+             1. 下の「試したこと」と「実験中」を書き換える
+             2. すぐ下の行の hidden という1語を消す
+           で表示されます。2件目からは <li> から </li> までを複製してください。
+           絵は assets/img の icon-○○.png から選べます。 -->
+      <section class="sec" aria-labelledby="notes-title" hidden>
+        <h2 id="notes-title">実験ノート</h2>
+        <ol class="card notes">
+          <li>
+            <img src="assets/img/icon-sleep.png" alt="" width="44" height="44">
+            <p class="q">（試したこと）したら、<br>（どうなる）？</p>
+            <p class="a trying">実験中</p>
+          </li>
+        </ol>
+      </section>
+
+    </div>
+
+    <!-- ========== 最後の案内 ========== -->
+    <div class="end">
+      <div class="more">
+        <img class="grass-1" src="assets/img/grass-1.png" alt="" width="30" height="11">
+        <img class="ball" src="assets/img/ball.png" alt="" width="43" height="43">
+        <img class="grass-2" src="assets/img/grass-2.png" alt="" width="18" height="8">
+        <a class="cta" href="https://www.youtube.com/@hirokick-164">
+          <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
+          <span><b>つづきは、動画で</b><small>ヒロキックのロマンGolf</small></span>
+        </a>
+      </div>
+
+      <nav class="foot" aria-label="ほかの行き先">
+        <a href="https://note.com/hirokick_300yd/n/ne848331c1eb6"><img src="assets/img/icon-note.png" alt="" width="44" height="44">note</a>
+        <a href="https://lin.ee/teE8S7O"><img src="assets/img/icon-line.png" alt="" width="44" height="44">公式LINE</a>
+        <a href="https://www.instagram.com/hirokick_164cm_300yd/"><img src="assets/img/icon-instagram.png" alt="" width="44" height="44">Instagram</a>
+      </nav>
+    </div>
+
+  </main>
+</div>
 </body>
 </html>

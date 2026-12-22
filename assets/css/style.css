@@ -1,0 +1,436 @@
+/* ==========================================================
+   ヒロキック公式サイト　見た目の決まり
+
+   色・余白・書体を変えたいときは、まず下の :root を直す。
+   ここを1か所直すと、サイト全体に効きます。
+   ========================================================== */
+:root {
+  --bg: #F3F3F3;       /* 背景のグレー */
+  --card: #FFFFFF;     /* カードの白 */
+  --ink: #263348;      /* 文字の紺（キャラの輪郭の色） */
+  --sub: #5D6673;      /* 小さい補助の文字 */
+  --yellow: #F9DF41;   /* 目立たせる黄色（ポロシャツの色） */
+  --empty: #D9DBDF;    /* 目盛りの、まだ届いていない所 */
+  --trying: #946000;   /* 実験ノートの「実験中」 */
+
+  --radius: 20px;      /* カードの角丸 */
+  --space: 88px;       /* 見出しと見出しの間の余白 */
+
+  --dot: DotGothic16, "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --maru: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+/* ---------- 土台 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 17px/1.8 var(--maru);
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ol, dl, dt, dd { margin: 0; padding: 0; }
+ol { list-style: none; }
+b, small { display: block; font-size: inherit; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+a:active { opacity: .6; }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  /* 連打しても、画面が拡大したり文字が選ばれたりしないように */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ドット絵は、ぼかさずに四角いまま大きくする */
+img { display: block; image-rendering: pixelated; }
+.face { image-rendering: auto; border-radius: 50%; }
+
+a:focus-visible,
+button:focus-visible { outline: 3px solid #2E86C4; outline-offset: 2px; }
+
+.wrap {
+  width: min(100% - 48px, 400px);
+  margin: 0 auto;
+  padding: 22px 0 64px;
+}
+
+.card { background: var(--card); border-radius: var(--radius); }
+.sec { padding-top: var(--space); }
+
+h1, h2, h3 { font-family: var(--dot); font-weight: 400; -webkit-text-stroke: .7px; }
+h2 { font-size: 24px; line-height: 1.6; }
+
+/* ---------- 最初の画面 ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  padding-top: 30px;
+}
+
+h1 {
+  grid-area: 1 / 1 / 2 / 3;
+  font-size: 32px;
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+/* キャラの舞台。数字は「左から・下から何ドットか」 */
+.stage {
+  grid-area: 2 / 1 / 3 / 3;
+  position: relative;
+  width: 326px;
+  height: 221px;
+  margin-top: 10px;
+}
+
+.stage img { position: absolute; }
+.stage .me { left: 0; bottom: -2px; }
+.stage .fire { left: 145px; bottom: 94px; animation: fly .5s steps(6); }
+.stage .cm { left: 18px; bottom: 73px; }
+.stage .yd { left: 187px; bottom: 105px; animation: pop .5s steps(6); }
+.stage .grass-1 { left: 150px; bottom: -1px; }
+.stage .grass-2 { left: 52px; bottom: -1px; }
+
+/* 押すたびに、炎が緑とオレンジで入れ替わる */
+.stage .orange,
+.stage.is-orange .green { display: none; }
+.stage.is-orange .orange { display: block; }
+
+.stage button { position: absolute; inset: -52px 0 0; width: 100%; border-radius: var(--radius); }
+
+.lead {
+  grid-area: 2 / 2 / 3 / 3;
+  align-self: end;
+  position: relative;
+  margin-bottom: 14px;
+  font-size: min(15px, 3.9vw);
+  line-height: 1.75;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- 行き先（YouTube・note・LINE） ---------- */
+.doors { position: relative; display: flex; padding: 4px; }
+
+.doors a {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0 18px;
+  border-radius: 16px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.doors b { font-size: 16px; font-weight: 700; }
+.doors small { font-size: 14px; color: var(--sub); }
+
+/* ゲームのメニューみたいなカーソル。ふだんは先頭の行き先を指す */
+.doors a::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 8px);
+  width: 17px;
+  height: 12px;
+  background: url("../img/cursor.png");
+  image-rendering: pixelated;
+  visibility: hidden;
+  animation: tap .8s steps(2) infinite;
+}
+
+.doors a:first-child::before { visibility: visible; }
+
+@media (hover: hover) {
+  .doors:has(a:hover) a::before { visibility: hidden; }
+  .doors a:hover::before { visibility: visible !important; }
+}
+
+/* ---------- 1日（持ちものが変わる） ---------- */
+.day { position: relative; margin-top: 12px; }
+
+.pose { position: relative; height: 236px; }
+
+/* --x は、絵の左端からキャラの体までのドット数。
+   これをそろえると、持ちものが変わっても体が動かない */
+.sprite {
+  position: absolute;
+  left: calc(50% - 79px - var(--x, 0px));
+  bottom: -2px;
+}
+
+.sprite .fx { position: absolute; }
+
+.say { position: relative; padding: 18px 20px 22px; background: var(--card); border-radius: var(--radius); }
+.say p { word-break: keep-all; overflow-wrap: anywhere; }
+
+.bob { animation: bob .6s steps(2) infinite; }
+.bob.slow { animation-duration: .8s; }
+
+.bubble { left: 81px; top: 77px; transform-origin: 2px 16px; animation: blow 2.4s steps(6) infinite; }
+.z { animation: zz 2.4s steps(8) infinite; }
+.z-1 { left: 122px; top: 14px; }
+.z-2 { left: 138px; top: -4px; animation-delay: .3s; }
+.z-3 { left: 158px; top: -28px; animation-delay: .6s; }
+
+.steam { animation: steam 2.4s steps(8) infinite; }
+.steam-1 { left: 74px; top: -12px; }
+.steam-2 { left: 98px; top: -22px; animation-delay: 1.2s; }
+
+/* スマホ：6つの場面を同じ場所に重ねて、選んだ1つだけ見せる */
+@media (max-width: 1179px) {
+  .js .day { display: grid; grid-template: 236px auto auto / minmax(0, 1fr); }
+  .js .day ol, .js .day li { display: contents; }
+
+  .js .day::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    grid-row: 2 / 4;
+    background: var(--card);
+    border-radius: var(--radius);
+  }
+
+  .js .pose { grid-area: 1 / 1; }
+  .js .say { grid-area: 3 / 1; background: none; }
+  .js .day li:not(.is-on) > * { visibility: hidden; }
+  .js .day li:not(.is-on) img { animation: none; }
+  .js .day.is-playing .say { visibility: hidden; }
+
+  /* 見出しはボタンにも書いてあるので、目には見せず読み上げ用に残す */
+  .js .say h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+.tabs {
+  position: relative;
+  grid-area: 2 / 1;
+  display: flex;
+  gap: 2px;
+  padding: 8px 8px 0;
+}
+
+.tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tabs button[aria-pressed="true"] { background: var(--yellow); }
+
+/* ---------- 記録の目盛り ---------- */
+.level { container-type: inline-size; margin-top: 16px; padding: 24px 20px; }
+
+.gauge {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  height: 26px;
+  margin-bottom: 20px;
+}
+
+.gauge:empty { display: none; }
+.gauge i { background: var(--empty); }
+.gauge .usual { background: var(--ink); }
+.gauge .best { background: var(--yellow); }
+.gauge .goal { animation: blink 1.2s steps(2) infinite; }
+
+/* 「260〜270」の間は、2色のドットを交互に置いて表す */
+.gauge .between { background: repeating-conic-gradient(var(--ink) 0 25%, var(--yellow) 0 50%) 0 0 / 4px 4px; }
+
+.yards { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 10px; }
+.yards dt { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.5; white-space: nowrap; }
+.yards dt::before { content: ""; width: 10px; height: 10px; background: var(--empty); }
+.yards .usual::before { background: var(--ink); }
+.yards .best::before { background: var(--yellow); }
+.yards dd { font-family: var(--dot); font-size: 28px; line-height: 1.3; white-space: nowrap; }
+
+.story { margin-top: 18px; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---------- 実験ノート ---------- */
+.notes { display: grid; align-content: start; gap: 28px; margin-top: 16px; padding: 24px 20px; }
+.notes li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; }
+.notes .q { font-weight: 700; line-height: 1.6; }
+.notes .a { grid-column: 2; margin-top: 4px; font: 400 16px/1.6 var(--dot); color: var(--sub); }
+.notes .a.trying { color: var(--trying); }
+
+/* ---------- 最後の案内 ---------- */
+.end { padding-top: 124px; }
+.more { position: relative; }
+
+.more .ball { position: absolute; right: 30px; top: -40px; }
+.more .grass-1 { position: absolute; right: 74px; top: -10px; }
+.more .grass-2 { position: absolute; right: 16px; top: -7px; }
+
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 20px;
+  background: var(--yellow);
+  border-radius: var(--radius);
+  line-height: 1.55;
+}
+
+.cta b { font-size: 19px; font-weight: 700; }
+.cta small { font-size: 14px; }
+
+.foot { display: flex; padding-top: 28px; }
+
+.foot a {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ---------- 404（ページが見つからないとき） ---------- */
+.lost { padding-top: 72px; }
+.lost p { margin-top: 12px; }
+.lost .more { margin-top: 96px; }
+
+/* ==========================================================
+   画面の幅ごとの調整
+   ========================================================== */
+
+/* 小さめのスマホ */
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 32px); }
+}
+
+@media (max-width: 355px) {
+  .wrap { zoom: .88; }
+  .lead { font-size: 14px; }
+}
+
+/* タブレット：スマホの並びのまま、全体を1.5倍にする */
+@media (min-width: 720px) and (max-width: 1179px) and (min-height: 600px) {
+  .wrap { zoom: 1.5; }
+}
+
+/* パソコン */
+@media (min-width: 1180px) {
+  :root { --space: 112px; }
+
+  .wrap { width: 1120px; padding: 32px 0 88px; }
+  .sp { display: none; }
+
+  .top { grid-template: auto 1fr / minmax(0, 1fr) 652px; padding-top: 36px; }
+  h1 { position: relative; z-index: 1; grid-area: 1 / 1; font-size: 64px; line-height: 88px; }
+  .lead { grid-area: 2 / 1; align-self: start; margin: 28px 0 0; font-size: 20px; line-height: 1.8; }
+
+  /* キャラを2倍に。1ドットがちょうど2倍なので、形は崩れない */
+  .stage {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+    height: 274px;
+    margin-top: 274px;
+    transform: scale(2);
+    transform-origin: 0 100%;
+  }
+  .stage button { inset: 0; }
+
+  .doors { padding: 8px; }
+  .doors a { flex-direction: row; justify-content: center; gap: 18px; padding: 26px 0; text-align: left; }
+  .doors a::before { position: static; transform: rotate(-90deg); animation-name: tap-side; }
+
+  /* 6つの姿が、1枚の白いカードの上に横一列に並ぶ */
+  .day { display: grid; grid-template-rows: 262px auto; grid-auto-columns: minmax(0, 1fr); margin-top: 16px; }
+  .day ol, .day li { display: contents; }
+  .day::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    grid-row: 2 / 3;
+    background: var(--card);
+    border-radius: var(--radius);
+  }
+  .tabs { display: none; }
+  .pose { grid-row: 1; height: auto; }
+  .sprite { left: 50%; translate: -50%; }
+  .say { grid-row: 2; padding: 26px 8px 28px 22px; background: none; }
+  .say h3 { font-size: 24px; line-height: 1.4; }
+  .say p { margin-top: 8px; font-size: 15px; line-height: 1.7; }
+
+  /* 実験ノートを出すと2列になり、隠している間は目盛りが横いっぱいに広がる */
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 0 24px; }
+  .two .sec { display: flex; flex-direction: column; }
+  .two .card { flex: 1; }
+  .level { padding: 32px 36px; }
+  .notes { padding: 32px 36px; }
+
+  .end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center; padding-top: 136px; }
+  .foot { padding-top: 0; }
+
+  .lost { padding-top: 96px; }
+  .lost .more { max-width: 548px; }
+}
+
+@container (min-width: 700px) {
+  .gauge { height: 40px; margin-bottom: 26px; }
+  .yards { float: left; gap: 56px; }
+  .yards dd { font-size: 32px; }
+  .story { float: right; margin-top: 6px; }
+}
+
+/* ==========================================================
+   動き
+   ========================================================== */
+@keyframes fly { from { opacity: 0; transform: translate(-110px, 120px) scale(.2); } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.3); } 70% { transform: scale(1.15); } }
+@keyframes tap { 50% { transform: translateY(3px); } }
+@keyframes tap-side { 50% { transform: translateX(3px) rotate(-90deg); } }
+@keyframes bob { 50% { transform: translateY(2px); } }
+@keyframes blow { 50% { transform: scale(.6); } }
+@keyframes blink { 50% { opacity: .3; } }
+@keyframes zz { 0% { opacity: 0; transform: translate(-4px, 8px); } 30%, 100% { opacity: 1; transform: none; } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+
+/* 端末の設定で「動きを減らす」を選んでいる人には、動かさない */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; }
+}

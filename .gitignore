@@ -1,0 +1,10 @@
+# 参考資料：公開サイトにもGitHubにも絶対に入れない（Xの参考スクショなど）
+AI*.PNG
+AI*.png
+_reference/
+
+# Macが自動で作るファイル
+.DS_Store
+
+# このMacで見るための設定
+.claude/

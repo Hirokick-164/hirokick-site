@@ -1,0 +1,9 @@
+# 短いURLの転送表（Cloudflare Pages が読むファイル）
+# 書き方：  サイトの中のURL   行き先   302
+# 例：動画の概要欄に https://hirokick-site.pages.dev/note と貼っておけば、
+#     行き先が変わっても、この表の1行を直すだけで済みます。
+
+/youtube     https://www.youtube.com/@hirokick-164                   302
+/note        https://note.com/hirokick_300yd/n/ne848331c1eb6         302
+/line        https://lin.ee/teE8S7O                                  302
+/instagram   https://www.instagram.com/hirokick_164cm_300yd/         302
