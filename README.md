@@ -1,0 +1,2 @@
+# hirokick-site
+public
