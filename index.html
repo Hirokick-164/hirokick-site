@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- 検索結果に出る見出しと説明 -->
-  <title>ヒロキック公式サイト｜寝ても食べても、飛ばすため</title>
-  <meta name="description" content="身長164cmで飛距離350ydを目指す、ヒロキックの公式サイトです。スイングも、食事も、睡眠も、24時間ぜんぶゴルフの実験に使っています。YouTube・note・公式LINEはこちらから。">
+  <title>ヒロキックの秘密基地｜164cmで350ydを目指すゴルフ実験</title>
+  <meta name="description" content="身長164cm・工学部卒の会社員ゴルファー、ヒロキックの公式サイト。物理とAIと24時間の使い方で350ydを目指す、実験の記録です。スコア168から74までの3年間の動画、note、公式LINEはこちらから。">
   <link rel="canonical" href="https://hirokick-site.pages.dev/">
 
   <!-- LINEやXでURLを送ったときに出る見出しと画像（OGP） -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:site_name" content="ヒロキック公式サイト">
-  <meta property="og:title" content="ヒロキック｜寝ても食べても、飛ばすため">
-  <meta property="og:description" content="身長164cmで350ydを目指す会社員ゴルファー。24時間ぜんぶ、ゴルフの実験に使ってます。">
+  <meta property="og:site_name" content="ヒロキックの秘密基地">
+  <meta property="og:title" content="ヒロキックの秘密基地｜164cmで350ydを目指すゴルフ実験">
+  <meta property="og:description" content="寝ても食べても、飛ばすため。物理とAIと24時間で、体格の差をうめる会社員ゴルファーの記録です。">
   <meta property="og:url" content="https://hirokick-site.pages.dev/">
   <meta property="og:image" content="https://hirokick-site.pages.dev/assets/img/ogp.png">
   <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "name": "ヒロキック公式サイト",
+    "name": "ヒロキックの秘密基地",
     "url": "https://hirokick-site.pages.dev/",
     "mainEntity": {
       "@type": "Person",
@@ -56,180 +56,228 @@
 <div class="wrap">
 
   <header class="head">
-    <img class="face" src="assets/img/hirokick.jpg" alt="" width="48" height="48">
-    ヒロキック
+    <p>ヒロキックの秘密基地</p>
+    <!-- いまの時刻に合わせて、main.js が「たぶん、睡眠中」のように書きこむ。
+         押すと、下のキャラが4秒だけその姿になる -->
+    <button class="now" type="button" hidden></button>
   </header>
 
   <main>
 
-    <!-- ========== 最初の画面 ========== -->
-    <div class="top">
+    <!-- ========== 1. 最初の画面 ==========
+         見出しは1行8文字まで、class="lead" の紹介文は1行9文字までにすると、きれいに収まります。
+         noteの自己紹介を公開したら、class="sub-link" の行き先をその記事に替えるのがおすすめです。 -->
+    <section class="hero">
       <h1>寝ても食べても、<br>飛ばすため</h1>
 
-      <div class="stage">
-        <img class="fire green" src="assets/img/fire-green.png" alt="" width="156" height="176">
-        <img class="fire orange" src="assets/img/fire-orange.png" alt="" width="156" height="176">
-        <img class="grass-1" src="assets/img/grass-1.png" alt="" width="30" height="11">
-        <img class="grass-2" src="assets/img/grass-2.png" alt="" width="18" height="8">
-        <img class="me" src="assets/img/pose-swing.png" alt="ドライバーを振り抜いたヒロキック" width="151" height="223">
+      <div class="stage is-start">
+        <img class="cloud-1" src="assets/img/cloud-1.png" alt="" width="92" height="34">
+        <img class="cloud-2" src="assets/img/cloud-2.png" alt="" width="58" height="22">
+        <i class="fire"></i>
+        <img class="club" src="assets/img/me-club.png" alt="" width="151" height="223">
+        <img class="me" src="assets/img/me-body.png" alt="ドライバーを振り抜いたヒロキック" width="151" height="223">
+        <img class="blink" src="assets/img/blink.png" alt="" width="32" height="18">
         <img class="cm" src="assets/img/label-164cm.png" alt="身長164cm" width="66" height="24">
-        <img class="yd" src="assets/img/label-350yd.png" alt="目標350yd" width="139" height="58">
-        <button type="button" aria-label="もう一回打つ"></button>
+        <p class="yd"><span class="aim">目標</span><b class="num">350</b><img src="assets/img/unit-yd.png" alt="yd" width="46" height="52"></p>
+        <img class="star" src="assets/img/star.png" alt="" width="40" height="40">
+        <img class="roll" src="assets/img/ball-s.png" alt="" width="16" height="16">
+        <button type="button" aria-label="1球打つ"></button>
+        <p class="shot" role="status"></p>
+      </div>
+      <p class="lead">スコア168だった<br>会社員が3年で74。<br>いまは飛ばす実験中</p>
+
+      <a class="go" href="https://www.youtube.com/@hirokick-164">
+        <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
+        <span><b>YouTubeで実験を見る</b><small>ヒロキックのロマンGolf</small></span>
+      </a>
+      <a class="sub-link" href="https://note.com/hirokick_300yd/n/ne848331c1eb6">この3年の話をnoteで読む</a>
+    </section>
+
+    <!-- ========== 2. 代表動画 ==========
+         【差し替え】動画を替えるときは、次の2つを直す。
+           1. class="screen" の href のURL（サムネイルと、流れる動画は自動で変わる）
+           2. class="caption" の題名・再生回数・長さ
+         再生ボタンがサムネイルの文字にかぶるときは、--play の数字で左右にずらせます（0がまん中）。 -->
+    <section class="sec movie" aria-labelledby="tv-title">
+      <h2 id="tv-title">遠回りは、<br>僕がやっておきます</h2>
+      <p class="text">会社員をしながら、164cmの体で先に試してます。<span><a href="https://www.youtube.com/watch?v=yoMxxGqdnd4">かかったお金</a>も、</span><span><a href="https://www.youtube.com/watch?v=ws8y9MAQAPc">1年目の後悔</a>も、</span><span><a href="https://www.youtube.com/watch?v=RKWA9ktYBx0">AIに相談した結果</a>も、</span>動画に残しました。</p>
+
+      <div class="tv">
+        <a class="screen" href="https://www.youtube.com/watch?v=-nRUYSi7430" style="--play: 18" aria-labelledby="movie-name"></a>
+        <i class="parts"></i>
+      </div>
+      <p class="caption"><b id="movie-name">168から74まで、3年間の全記録</b>24万回再生・5分</p>
+    </section>
+
+    <!-- ========== 3. つよさ ==========
+         数字を直すと、目盛りと「あと◯yd」も自動で変わります。
+         【差し替え】効いた実験が1つ決まったら、「ぶき」の小さい文に数字つきで書くと、ぐっと強くなります。
+           例：「◯◯を変えて、＋◯yd」 -->
+    <section class="sec" aria-labelledby="status-title">
+      <div class="status">
+        <h2 id="status-title">ヒロキックのつよさ</h2>
+        <dl class="stats">
+          <div><dt>しんちょう</dt><dd>164cm</dd></div>
+          <div><dt>しごと</dt><dd>会社員（工学部卒）</dd></div>
+          <div><dt>ぶき</dt><dd>物理・AI・生活習慣<small>踏む力を物理で考えて、撮った動画をAIで採点</small></dd></div>
+          <div><dt>とくぎ</dt><dd>寝ること<small>アスリートスリープ<wbr>スペシャリスト</small></dd></div>
+          <div><dt>スコア</dt><dd>ベスト <em>74</em></dd></div>
+        </dl>
+
+        <div class="level">
+          <p class="left">つぎのレベルまで、あと<span><b class="num" id="left">30</b><img src="assets/img/unit-yd.png" alt="yd" width="46" height="52"></span></p>
+          <div class="gauge" aria-hidden="true"></div>
+          <dl class="yards">
+            <div><dt class="usual">ふだん</dt><dd id="usual">約270</dd></div>
+            <div><dt class="best">ドラコン大会</dt><dd id="best">320</dd></div>
+            <div><dt class="goal">目標</dt><dd id="goal">350</dd></div>
+          </dl>
+          <a class="mini" href="https://www.youtube.com/watch?v=YXF1tcoR9ds">はじめて300ydを超えた、大会の日の動画</a>
+        </div>
       </div>
 
-      <p class="lead">工学部を出た会社員が<br>24時間ぜんぶゴルフの<br>実験に使ってます</p>
-    </div>
-
-    <!-- ========== 行き先 ========== -->
-    <nav class="doors card" aria-label="行き先">
-      <a href="https://www.youtube.com/@hirokick-164">
-        <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
-        <span><b>動画を見る</b><small>YouTube</small></span>
-      </a>
-      <a href="https://note.com/hirokick_300yd/n/ne848331c1eb6">
-        <img src="assets/img/icon-note.png" alt="" width="44" height="44">
-        <span><b>記事を読む</b><small>note</small></span>
-      </a>
-      <a href="https://lin.ee/teE8S7O">
-        <img src="assets/img/icon-line.png" alt="" width="44" height="44">
-        <span><b>友だちになる</b><small>公式LINE</small></span>
-      </a>
-    </nav>
-
-    <!-- ========== 1日 ==========
-         <li> から </li> までが1つの場面。上から順に、朝から夜へ並んでいます。
-         文を直すときは <p> の中だけ。ボタンは <h3> の言葉から自動でできます。
-         <wbr> は「ここで改行してもいいよ」の印なので、消しても大丈夫です。 -->
-    <section class="sec" aria-labelledby="day-title">
-      <h2 id="day-title">持ちものが変わるだけで、<br class="sp">ぜんぶ飛距離の練習</h2>
-
-      <div class="day">
-        <ol>
-          <li data-icon="morning">
-            <div class="pose"><div class="sprite" style="--x: -14px">
-              <img class="bob slow" src="assets/img/pose-morning.png" alt="バーベルをかつぐヒロキック" width="180" height="223">
-            </div></div>
-            <div class="say">
-              <h3>朝練</h3>
-              <p>起きたら<wbr>ストレッチと<wbr>スクワット。<br>地面を踏めると、<wbr>速く振れるので。</p>
-            </div>
-          </li>
-
-          <li data-icon="eat">
-            <div class="pose"><div class="sprite" style="--x: 19px">
-              <img class="bob" src="assets/img/pose-eat.png" alt="ごはん山盛りのスプーンをかつぐヒロキック" width="170" height="223">
-            </div></div>
-            <div class="say">
-              <h3>食べる</h3>
-              <p>スプーンも、<wbr>飛ばす道具です。<br>何をどれだけ<wbr>食べるかまで管理中。</p>
-            </div>
-          </li>
-
-          <li data-icon="work">
-            <div class="pose"><div class="sprite" style="--x: 24px">
-              <img src="assets/img/pose-work.png" alt="通勤カバンをかつぐヒロキック" width="175" height="223">
-            </div></div>
-            <div class="say">
-              <h3>働く</h3>
-              <p>昼は会社員です。<br>こっちも<wbr>フルスイングで。</p>
-            </div>
-          </li>
-
-          <li data-icon="swing">
-            <div class="pose"><div class="sprite" style="--x: 0px">
-              <img src="assets/img/pose-swing.png" alt="ドライバーを振り抜くヒロキック" width="151" height="223">
-            </div></div>
-            <div class="say">
-              <h3>振る</h3>
-              <p>撮った動画を、<br>AIと物理で<wbr>答え合わせしてます。</p>
-            </div>
-          </li>
-
-          <li data-icon="bath">
-            <div class="pose"><div class="sprite" style="--x: 9px">
-              <img src="assets/img/pose-bath.png" alt="ドライバーと一緒に風呂につかるヒロキック" width="176" height="170">
-              <img class="fx steam steam-1" src="assets/img/steam-1.png" alt="" width="14" height="28">
-              <img class="fx steam steam-2" src="assets/img/steam-2.png" alt="" width="14" height="22">
-            </div></div>
-            <div class="say">
-              <h3>風呂</h3>
-              <p>風呂上がりの<wbr>ストレッチまでが、<br>練習です。</p>
-            </div>
-          </li>
-
-          <li data-icon="sleep">
-            <div class="pose"><div class="sprite" style="--x: 9px">
-              <img src="assets/img/pose-sleep.png" alt="ドライバーと並んで寝るヒロキック" width="176" height="200">
-              <img class="fx bubble" src="assets/img/bubble.png" alt="" width="28" height="28">
-              <img class="fx z z-1" src="assets/img/z-1.png" alt="" width="10" height="10">
-              <img class="fx z z-2" src="assets/img/z-2.png" alt="" width="13" height="13">
-              <img class="fx z z-3" src="assets/img/z-3.png" alt="" width="17" height="17">
-            </div></div>
-            <div class="say">
-              <h3>寝る</h3>
-              <p>寝るために、<wbr>資格まで取りました。<br>アスリートスリープ<wbr>スペシャリスト</p>
-            </div>
-          </li>
-        </ol>
+      <!-- ボールの所には、いまの時刻の姿が乗る（練習中のときは、ボールのまま） -->
+      <div class="next">
+        <p>いまも、<br>たぶん<br>実験中です</p>
+        <img class="ball" src="assets/img/ball.png" alt="" width="43" height="43">
+        <a class="go" href="https://www.youtube.com/@hirokick-164">
+          <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
+          <span><b>実験のつづきを見る</b><small>YouTubeで更新中</small></span>
+        </a>
       </div>
     </section>
 
-    <div class="two">
+    <!-- ========== 4. これまで → note ========== -->
+    <section class="sec" id="note" aria-labelledby="save-title">
+      <h2 id="save-title">ここまでの<br>セーブデータ</h2>
 
-      <!-- ========== 記録 ==========
-           数字を直すと、目盛りと見出しの「あと◯yd」も自動で変わります。 -->
-      <section class="sec" aria-labelledby="level-title">
-        <h2 id="level-title">つぎのレベルまで、<br class="sp">あと<span id="left">30</span>yd</h2>
-        <div class="card level">
-          <div class="gauge" aria-hidden="true"></div>
-          <dl class="yards">
-            <div><dt class="usual">ふだん</dt><dd id="usual">260〜270</dd></div>
-            <div><dt class="best">ドラコン大会</dt><dd id="best">320</dd></div>
-            <div><dt>目標</dt><dd id="goal">350</dd></div>
-          </dl>
-          <p class="story">200ydも届かず、スコアは168。<br>そこから始めて、ベスト74です。</p>
-        </div>
-      </section>
-
-      <!-- ========== 実験ノート（いまは隠してあります） ==========
-           1件目が決まったら、
-             1. 下の「試したこと」と「実験中」を書き換える
-             2. すぐ下の行の hidden という1語を消す
-           で表示されます。2件目からは <li> から </li> までを複製してください。
-           絵は assets/img の icon-○○.png から選べます。 -->
-      <section class="sec" aria-labelledby="notes-title" hidden>
-        <h2 id="notes-title">実験ノート</h2>
-        <ol class="card notes">
+      <div class="save">
+        <img class="peek" src="assets/img/peek.png" alt="" width="104" height="64">
+        <ol>
           <li>
-            <img src="assets/img/icon-sleep.png" alt="" width="44" height="44">
-            <p class="q">（試したこと）したら、<br>（どうなる）？</p>
-            <p class="a trying">実験中</p>
+            <img src="assets/img/icon-game.png" alt="" width="44" height="44">
+            <h3>スマブラX<em>1500時間</em></h3>
+            <p>ひとつにハマると狂います。</p>
+          </li>
+          <li>
+            <img src="assets/img/icon-lacrosse.png" alt="" width="44" height="44">
+            <h3>大学ラクロス部<em>挫折</em></h3>
+            <p>体格で負けました。負けた理由を調べて、試すクセがつきました。</p>
+          </li>
+          <li>
+            <img src="assets/img/icon-swing.png" alt="" width="44" height="44">
+            <h3>ゴルフ<em>プレイ中</em></h3>
+            <p>最初は168もたたいて、200ydも飛ばず。体格と時間の差は、仕組みと実験でうめてます。</p>
           </li>
         </ol>
-      </section>
 
-    </div>
-
-    <!-- ========== 最後の案内 ========== -->
-    <div class="end">
-      <div class="more">
-        <img class="grass-1" src="assets/img/grass-1.png" alt="" width="30" height="11">
-        <img class="ball" src="assets/img/ball.png" alt="" width="43" height="43">
-        <img class="grass-2" src="assets/img/grass-2.png" alt="" width="18" height="8">
-        <a class="cta" href="https://www.youtube.com/@hirokick-164">
-          <img src="assets/img/icon-youtube.png" alt="" width="44" height="44">
-          <span><b>つづきは、動画で</b><small>ヒロキックのロマンGolf</small></span>
+        <a class="read" href="https://note.com/hirokick_300yd/n/ne848331c1eb6">
+          <img src="assets/img/icon-note.png" alt="" width="44" height="44">
+          <span><b>つづきをnoteで読む</b><small>168→74の話。途中まで無料</small></span>
         </a>
-      </div>
 
-      <nav class="foot" aria-label="ほかの行き先">
-        <a href="https://note.com/hirokick_300yd/n/ne848331c1eb6"><img src="assets/img/icon-note.png" alt="" width="44" height="44">note</a>
-        <a href="https://lin.ee/teE8S7O"><img src="assets/img/icon-line.png" alt="" width="44" height="44">公式LINE</a>
-        <a href="https://www.instagram.com/hirokick_164cm_300yd/"><img src="assets/img/icon-instagram.png" alt="" width="44" height="44">Instagram</a>
-      </nav>
-    </div>
+        <!-- 【差し替え】記事を公開したら、名前をリンクにして文を直す。例：
+             <a href="記事のURL">自己紹介</a>も公開中。飛距離編は、いま書いてます。 -->
+        <p class="soon">自己紹介と飛距離編は、いま書いてます。</p>
+      </div>
+    </section>
+
+    <!-- ========== 5. 公式LINE（静かに置く） ==========
+         【差し替え】この一文は「届くもの」の約束になるので、中身が決まったら合わせて直す。 -->
+    <section class="line" aria-label="公式LINE">
+      <img src="assets/img/icon-line.png" alt="" width="44" height="44">
+      <p>これから作るツールや、検証の裏話を先に案内します。<a href="https://lin.ee/teE8S7O">公式LINEで友だちになる</a></p>
+    </section>
+
+    <!-- ========== 6. 24時間の裏側（ふだんは閉じている） ==========
+         <li> から </li> までが1つの場面。
+         data-hours は「何時台にこの場面か」。いちばん上の「たぶん、◯◯中」に使います。
+         data-holiday は、土日に「仕事中」の代わりに出す場面の印です。
+         文は「、」や「。」の後ろで折り返します。長い言葉の途中で折れたら、折ってよい所に <wbr> を入れます。 -->
+    <details class="ura" id="ura">
+      <summary>
+        <img src="assets/img/clock.png" alt="" width="42" height="46">
+        <span><b>24時間の裏側</b><small>寝るのも食べるのも、練習のうち</small></span>
+      </summary>
+
+      <ol class="day">
+        <li data-hours="5 6" data-now="朝練中" data-icon="morning">
+          <div class="pose" style="--x: -14px"><img class="bob slow" src="assets/img/pose-morning.png" alt="バーベルをかつぐヒロキック" width="180" height="223" loading="lazy"></div>
+          <div class="say">
+            <h3>朝練</h3>
+            <p>起きたらストレッチと<wbr>スクワット。地面を踏めると、速く振れるので。</p>
+          </div>
+        </li>
+        <li data-hours="7 12 19" data-now="食事中" data-icon="eat">
+          <div class="pose" style="--x: 19px"><img class="bob" src="assets/img/pose-eat.png" alt="ごはん山盛りのスプーンをかつぐヒロキック" width="170" height="223" loading="lazy"></div>
+          <div class="say">
+            <h3>食べる</h3>
+            <p>スプーンも、飛ばす道具です。何をどれだけ食べるかまで<wbr>管理中。</p>
+          </div>
+        </li>
+        <li data-hours="8 9 10 11 13 14 15 16 17" data-now="仕事中" data-icon="work" data-weekday>
+          <div class="pose" style="--x: 24px"><img src="assets/img/pose-work.png" alt="通勤カバンをかつぐヒロキック" width="175" height="223" loading="lazy"></div>
+          <div class="say">
+            <h3>働く</h3>
+            <p>昼は会社員です。こっちもフルスイングで。</p>
+          </div>
+        </li>
+        <li data-hours="18 20" data-now="練習中" data-icon="swing" data-holiday>
+          <div class="pose"><img src="assets/img/pose-swing.png" alt="ドライバーを振り抜くヒロキック" width="151" height="223" loading="lazy"></div>
+          <div class="say">
+            <h3>振る</h3>
+            <p>撮った動画を、AIと物理で採点してます。</p>
+          </div>
+        </li>
+        <li data-hours="21 22" data-now="入浴中" data-icon="bath">
+          <div class="pose" style="--x: 9px">
+            <div class="sprite">
+              <img src="assets/img/pose-bath.png" alt="ドライバーと一緒に風呂につかるヒロキック" width="176" height="163" loading="lazy">
+              <img class="fx steam steam-1" src="assets/img/steam-1.png" alt="" width="14" height="28" loading="lazy">
+              <img class="fx steam steam-2" src="assets/img/steam-2.png" alt="" width="14" height="22" loading="lazy">
+            </div>
+          </div>
+          <div class="say">
+            <h3>風呂</h3>
+            <p>風呂上がりの<wbr>ストレッチまでが、練習です。</p>
+          </div>
+        </li>
+        <li data-hours="23 0 1 2 3 4" data-now="睡眠中" data-icon="sleep">
+          <div class="pose" style="--x: 9px">
+            <div class="sprite">
+              <img src="assets/img/pose-sleep.png" alt="ドライバーと並んで寝るヒロキック" width="176" height="200" loading="lazy">
+              <img class="fx bubble" src="assets/img/bubble.png" alt="" width="28" height="28" loading="lazy">
+              <img class="fx z z-1" src="assets/img/z-1.png" alt="" width="10" height="10" loading="lazy">
+              <img class="fx z z-2" src="assets/img/z-2.png" alt="" width="13" height="13" loading="lazy">
+              <img class="fx z z-3" src="assets/img/z-3.png" alt="" width="17" height="17" loading="lazy">
+            </div>
+          </div>
+          <div class="say">
+            <h3>寝る</h3>
+            <p>寝るために、資格まで取りました。</p>
+          </div>
+        </li>
+      </ol>
+    </details>
 
   </main>
+
+  <!-- ========== 7. いちばん下（極小） ========== -->
+  <footer class="foot">
+    <p>うわさ：いちばん上のヒロキックを押すと、1球打つらしい。<a class="check" href="#">検証する</a></p>
+    <p class="tiny"><a href="https://www.instagram.com/hirokick_164cm_300yd/">Instagram</a><span>Built with AI / Static Site</span></p>
+  </footer>
 </div>
+
+<!-- キャラを押したときの結果。上から順番に出ます。
+     data-yd は飛距離、data-kind は特別な球（big＝オレンジの炎、miss＝飛ばない）。 -->
+<ol id="shots" hidden>
+  <li data-yd="264">ふだん通り。</li>
+  <li data-yd="12" data-kind="miss">チョロ。<br>見なかったことに。</li>
+  <li data-yd="271">芯を食いました。</li>
+  <li data-yd="320" data-kind="big">大会の日の、<br>あの1球！</li>
+  <li data-yd="258">力みました。</li>
+  <li data-yd="269">350は、まだ<br>出ません。僕も。</li>
+</ol>
 </body>
 </html>
