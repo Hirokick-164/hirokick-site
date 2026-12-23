@@ -117,11 +117,12 @@ p, small { word-break: keep-all; overflow-wrap: anywhere; }
 .go b, .read b { font-size: var(--l); font-weight: 700; }
 .go small, .read small { font-size: var(--s); }
 
-.go::after {
+.go::after, .read::after {
   content: "";
+  flex: none;
   width: 14px;
   height: 8px;
-  margin-left: auto;
+  margin: 0 -3px 0 auto;
   background: url("../img/arrow.png");
   image-rendering: pixelated;
   rotate: -90deg;
@@ -130,7 +131,7 @@ p, small { word-break: keep-all; overflow-wrap: anywhere; }
 .go:active { translate: 0 4px; box-shadow: 0 2px 0 var(--yellow-edge); }
 
 @media (hover: hover) {
-  .go:hover::after { animation: nudge .5s steps(2) infinite; }
+  :is(.go, .read):hover::after { animation: nudge .5s steps(2) infinite; }
 }
 
 /* ---------- ヘッダー ---------- */
@@ -174,7 +175,7 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
     linear-gradient(var(--yellow-edge) 0 0) 0 0 / 22px 4px no-repeat,
     linear-gradient(var(--yellow-edge) 0 0) 58px 0 / 34px 4px no-repeat;
 }
-.hero:has(.go:active) .stage, .next:has(.go:active) :is(.ball, .film) { translate: 0 4px; }
+.hero:has(.go:active) .stage, .lost:has(.go:active) .ball { translate: 0 4px; }
 
 .me { left: 0; top: 0; }
 .blink { left: 93px; top: 29px; animation: blink 4.8s step-end infinite; }
@@ -369,8 +370,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
 .stats { display: grid; gap: 8px; margin-top: 18px; font: 400 var(--m)/1.6 var(--dot); -webkit-text-stroke: .4px; }
 .stats div { display: grid; grid-template-columns: 100px minmax(0, 1fr); }
+.stats dd { margin-right: -12px; word-break: keep-all; }  /* 「）」の右の空きを、余白に逃がす */
 .stats dt, .stats small { color: var(--on-ink); }
-.stats small { font: 500 var(--s)/1.7 var(--maru); -webkit-text-stroke: 0; }
+.stats small { position: relative; padding-left: 14px; font: 500 var(--s)/1.7 var(--maru); -webkit-text-stroke: 0; }
+.stats small::before { content: ""; position: absolute; left: 1px; top: 11px; width: 5px; height: 5px; background: currentColor; }
 .stats em { color: var(--yellow); }
 
 .level { margin-top: 36px; }
@@ -423,25 +426,6 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 
 .mini { display: inline-block; margin-top: 12px; padding: 12px 0; font-size: var(--s); line-height: 1.6; }
 
-/* 2つ目の黄色いボタン。上に、撮影中の姿が乗る */
-.next { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-top: 56px; }
-.next p { padding-bottom: 22px; font: 400 var(--l)/1.5 var(--dot); -webkit-text-stroke: .5px; }
-.next .ball, .film { z-index: 1; margin: 0 16px -2px 0; }
-.film { position: relative; margin-bottom: -5px; }
-.rec { position: absolute; left: 5px; top: 81px; width: 4px; height: 4px; background: #FF3B30; animation: rec 1.2s steps(1) infinite; }
-.next .go { grid-column: 1 / -1; }
-
-/* ---------- 4. セーブデータ → note ---------- */
-.save { position: relative; margin-top: 20px; padding: 28px 24px; background: var(--card); border-radius: var(--radius); }
-.peek { position: absolute; right: 18px; top: -56px; }
-
-.save ol li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; }
-.save ol li + li { margin-top: 26px; }
-.save ol img { grid-row: 1 / 3; }
-.save h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: var(--l); line-height: 1.6; }
-.save h3 em { font-size: var(--m); color: var(--sub); }
-.save ol p { line-height: 1.7; }
-
 /* 紺のボタン（noteだけに使う） */
 .read {
   display: flex;
@@ -455,9 +439,22 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   color: #FFF;
   line-height: 1.5;
 }
+.read b { white-space: nowrap; }
 .read small { color: var(--on-ink); }
+.read::after { filter: brightness(0) invert(1); }  /* 矢印を白に */
 .read small span { display: inline-block; }  /* 「飛距離・」の所で、折り返さない */
 .read:active { translate: 0 4px; box-shadow: 0 2px 0 var(--ink-edge); }
+
+/* ---------- 4. セーブデータ ---------- */
+.save { position: relative; margin-top: 20px; padding: 28px 24px; background: var(--card); border-radius: var(--radius); }
+.peek { position: absolute; right: 18px; top: -56px; }
+
+.save ol li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; }
+.save ol li + li { margin-top: 26px; }
+.save ol img { grid-row: 1 / 3; }
+.save h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: var(--l); line-height: 1.6; }
+.save h3 em { font-size: var(--m); color: var(--sub); }
+.save ol p { line-height: 1.7; }
 
 /* ---------- 5. 公式LINE ---------- */
 .line { display: flex; align-items: center; gap: 14px; margin-top: 72px; line-height: 1.7; }
@@ -508,6 +505,9 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 .squat .up { animation: up 1s steps(1) infinite; }
 .squat .down { visibility: hidden; animation: down 1s steps(1) infinite; }
 
+/* 撮影中の印。スマホの画面のすみで、赤い点が点滅する */
+.rec { left: 5px; top: 81px; width: 4px; height: 4px; background: #FF3B30; animation: rec 1.2s steps(1) infinite; }
+
 .bubble { left: 81px; top: 77px; transform-origin: 2px 16px; animation: blow 2.4s steps(6) infinite; }
 .z { animation: zz 2.4s steps(8) infinite; }
 .z-1 { left: 122px; top: 14px; }
@@ -527,6 +527,7 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 /* ---------- 404（ページが見つからないとき） ---------- */
 .lost { padding-top: 72px; }
 .lost p { margin-top: 12px; }
+.lost .ball { position: relative; z-index: 1; margin: 56px 16px -2px auto; }
 
 /* ==========================================================
    画面の幅ごとの調整
@@ -539,7 +540,10 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
 }
 
 @media (max-width: 370px) {
-  .head, .hero .lead { font-size: 16px; }
+  .head, .hero .lead, .stats { font-size: 16px; }
+  .stats div { grid-template-columns: 94px minmax(0, 1fr); }
+  .read { gap: 12px; padding-inline: 16px; }
+  .save ol li { column-gap: 10px; }
 }
 
 @media (max-width: 355px) {
@@ -569,7 +573,7 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   .is-hit + .lead { visibility: visible; }
 
   .go { gap: 28px; padding: 8px 40px; }
-  .go img, .go::after, .read img, .save ol img { zoom: 2; }
+  .go img, .go::after, .read img, .read::after, .save ol img { zoom: 2; }
 
   .hero + .movie { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) 704px; gap: 0 56px; padding-top: 104px; }
   .movie h2 { padding-top: 40px; }
@@ -587,9 +591,7 @@ h1 { font-size: var(--xxl); line-height: 1.3; }
   .gauge { margin-top: 24px; }
   .yards { max-width: none; margin-top: 28px; }
 
-  .next { margin-top: 104px; }
-  .next p { padding-bottom: 48px; font-size: var(--xl); }
-  .next .ball, .film, .peek { zoom: 2; }
+  .peek, .lost .ball { zoom: 2; }
 
   .save { margin-top: 32px; padding: 56px 64px; }
   .save ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
