@@ -268,7 +268,7 @@ h1 em { color: var(--blue); }
 .stage:has(.squat)::before { left: 18px; width: 120px; background-size: 34px 3px; background-position: 0 0, 100% 0; }
 
 /* ---------- 2. テレビ ---------- */
-.hero + .movie { padding-top: 18px; }     /* 次の見出しまで、最初の画面に入れる */
+.hero + .movie { padding-top: 42px; }     /* 最初の画面との区切り。次の見出しは、最初の画面の下に見せる */
 
 .tv {
   position: relative;
@@ -602,8 +602,8 @@ h1 em { color: var(--blue); }
   .hero .go { padding-top: 14px; }
   .go img, .go::after, .read img, .read::after, .save ol img { zoom: 2; }
 
-  .hero + .movie { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) 704px; gap: 0 56px; padding-top: 104px; }
-  .movie h2 { padding-top: 40px; }
+  .hero + .movie { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) 704px; gap: 0 56px; padding-top: 128px; }
+  .movie h2 { padding-top: 40px; margin-right: -20px; }  /* 1行10文字ちょうどの幅なので、折り返さないように少し広げておく */
   .movie .text { margin-top: 20px; }
   .tv { grid-area: 1 / 2 / 4 / 3; margin: 72px 0 0; }
   .keys, .channels { grid-area: 4 / 2; margin-top: 44px; }
